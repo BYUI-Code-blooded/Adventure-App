@@ -14,23 +14,66 @@ type JoinResult = Promise<string | null>;
 
 function CalendarActions({ event }: { event: EventWithCount }) {
   const [open, setOpen] = useState(false);
+  const optionsId = `calendar-options-${event.id}`;
 
   function downloadIcs() {
     const url = URL.createObjectURL(new Blob([icsCalendarContent(event)], { type: "text/calendar;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = `${event.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.ics`;
+    anchor.style.display = "none";
+    document.body.append(anchor);
     anchor.click();
-    URL.revokeObjectURL(url);
+    anchor.remove();
+    // Give mobile browsers time to start the download before releasing its blob URL.
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
 
-  return <div className="mt-4">
-    <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} className={`${secondaryClass} sm:w-auto`}>Add to calendar</button>
-    {open && <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Calendar options">
-      <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className="rounded-full border border-emerald-900 px-4 py-2 text-sm font-bold hover:bg-emerald-100">Google Calendar</a>
-      <button type="button" onClick={downloadIcs} className="rounded-full border border-emerald-900 px-4 py-2 text-sm font-bold hover:bg-emerald-100">Apple Calendar</button>
-    </div>}
-  </div>;
+  return (
+    <div
+      className="relative mt-4 w-full sm:w-auto"
+      onKeyDown={(keyEvent) => {
+        if (keyEvent.key === "Escape") setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-controls={optionsId}
+        className="box-border inline-flex h-12 min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full border-2 border-emerald-900 px-6 py-0 text-center font-semibold hover:bg-emerald-900 hover:text-amber-50 sm:w-auto"
+      >
+        Add to calendar
+      </button>
+      {open && (
+        <div
+          id={optionsId}
+          className="absolute bottom-full left-0 z-20 mb-2 flex w-max max-w-[calc(100vw-3rem)] flex-col gap-2 rounded-xl border border-emerald-900/15 bg-amber-50 p-3 shadow-sm sm:flex-row"
+          role="group"
+          aria-label="Calendar options"
+        >
+          <a
+            href={googleCalendarUrl(event)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-emerald-900 px-4 py-2 text-sm font-bold hover:bg-emerald-100"
+          >
+            Google Calendar
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              downloadIcs();
+            }}
+            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-emerald-900 px-4 py-2 text-sm font-bold hover:bg-emerald-100"
+          >
+            Apple Calendar
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
 
 function ReportEvent({ eventId }: { eventId: string }) {
