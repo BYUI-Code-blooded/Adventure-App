@@ -22,7 +22,7 @@ export default function OutdoorPage() {
         <section className="bg-emerald-100/60">
           <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
             <h2 className="text-2xl font-extrabold md:text-3xl">Find your next outing</h2>
-            <p className="mt-3 max-w-xl text-emerald-900/80">Choose a category and find a little fresh air around Rexburg.</p>
+            <p className="mt-3 max-w-xl text-emerald-900/80">Browse outdoor ideas or search for your next breath of fresh air around Rexburg.</p>
             <div className="mt-6">
               <ActivityDirectory category="outdoor" />
             </div>
