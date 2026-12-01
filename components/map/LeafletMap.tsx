@@ -53,6 +53,19 @@ function DistanceCircle({ center, minMiles, maxMiles }: { center: [number, numbe
 
 // Tapping the map drops a pin with a link to the event form. Going straight to the form would
 // fire on every stray tap, including the one that closes a popup.
+function TouchPageScroll({ expanded }: { expanded: boolean }) {
+  const map = useMap();
+  useEffect(() => {
+    const touch = window.matchMedia("(pointer: coarse)");
+    const update = () => { if (touch.matches && !expanded) map.dragging.disable(); else map.dragging.enable(); };
+    update();
+    map.invalidateSize();
+    touch.addEventListener("change", update);
+    return () => touch.removeEventListener("change", update);
+  }, [map, expanded]);
+  return null;
+}
+
 function DropPin() {
   const [point, setPoint] = useState<{ lat: number; lon: number } | null>(null);
   useMapEvents({
@@ -85,13 +98,16 @@ type Props = {
 };
 
 export default function LeafletMap({ activities, events, center = rexburgCenter, minMiles = 0, maxMiles = null, highlightedActivityIds = [] }: Props) {
+  const [expanded, setExpanded] = useState(false);
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-emerald-900 bg-emerald-900">
-      <MapContainer center={rexburgCenter} zoom={13} scrollWheelZoom className="h-[65svh] min-h-112 w-full">
+    <div className={expanded ? "expanded-map fixed inset-0 z-[1200] bg-emerald-900" : "relative overflow-hidden rounded-2xl border-2 border-emerald-900 bg-emerald-900"}>
+      <button type="button" onClick={() => setExpanded(!expanded)} className="absolute bottom-3 left-3 z-[1000] rounded-full bg-amber-50 px-4 py-3 font-bold text-emerald-950 shadow-sm">{expanded ? "Close full screen" : "Full screen"}</button>
+      <MapContainer center={rexburgCenter} zoom={13} scrollWheelZoom={false} className="page-scroll-map h-[65svh] min-h-112 w-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        <TouchPageScroll expanded={expanded} />
         <DistanceCircle center={center} minMiles={minMiles} maxMiles={maxMiles} />
         {activities.map((activity) => {
           const websiteUrl = safeWebsiteUrl(activity.website_url);

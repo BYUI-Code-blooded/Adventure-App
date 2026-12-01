@@ -218,8 +218,7 @@ export default function EventList({ dayLabel, events, joinedIds, loading, error,
               )}
             </>
           )}
-          <CalendarActions event={event} />
-          <ReportEvent eventId={event.id} />
+          {!ended && <><CalendarActions event={event} /><ReportEvent eventId={event.id} /></>}
           <EventComments eventId={event.id} commentCount={event.comments} signedIn={signedIn} userId={userId} />
         </li>
         );

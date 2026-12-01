@@ -71,7 +71,11 @@ export default function LoginForm() {
   // Once you are in and have a name, the account page is where you land.
   const needsName = Boolean(session) && profile !== undefined && profile !== null && !profile.name;
   useEffect(() => {
-    if (session && profile !== undefined && !needsName) router.replace("/account");
+    if (session && profile !== undefined && !needsName) {
+      const destination = sessionStorage.getItem("event-return");
+      sessionStorage.removeItem("event-return");
+      router.replace(destination?.startsWith("/events/new?") ? destination : "/account");
+    }
   }, [session, profile, needsName, router]);
 
   async function sendCode(event?: FormEvent) {

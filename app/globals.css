@@ -320,3 +320,10 @@ body {
     transform: none !important;
   }
 }
+
+@media (pointer: coarse) {
+  .leaflet-container.page-scroll-map.leaflet-touch-zoom { touch-action: pan-y; }
+  .expanded-map .leaflet-container.page-scroll-map.leaflet-touch-zoom { touch-action: none; }
+}
+
+.expanded-map .leaflet-container.page-scroll-map { height: 100%; min-height: 0; }

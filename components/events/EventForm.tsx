@@ -129,7 +129,7 @@ export default function EventForm() {
       <Shell>
         <Notice title="Sign in to create an event">
           <p className="mt-2 text-emerald-900/80">It only takes your email. We send you a code, no password needed.</p>
-          <Link href="/login" className={`mt-6 inline-block ${primaryClass} sm:w-auto`}>
+          <Link href="/login" onClick={() => sessionStorage.setItem("event-return", window.location.pathname + window.location.search)} className={`mt-6 inline-block ${primaryClass} sm:w-auto`}>
             Sign in
           </Link>
         </Notice>
@@ -280,13 +280,13 @@ function EventFields({ activity, activityMissing, pin, session, profile, eventTo
           <div>
             <label htmlFor="e-start" className="block text-sm font-bold">Starts <span className="font-normal text-emerald-900/80">(Rexburg time)</span></label>
             <input id="e-start" type="datetime-local" value={start} onChange={(e) => setStart(e.target.value)}
-              aria-invalid={Boolean(errors.start)} aria-describedby={errors.start ? "e-start-error" : undefined} className={`mt-2 ${inputClass}`} />
+              aria-invalid={Boolean(errors.start)} aria-describedby={errors.start ? "e-start-error" : undefined} className={`mt-2 [color-scheme:light] ${inputClass}`} />
             {errors.start && <p id="e-start-error" role="alert" className={errorClass}>{errors.start}</p>}
           </div>
           <div>
             <label htmlFor="e-end" className="block text-sm font-bold">Ends <span className="font-normal text-emerald-900/80">(Rexburg time)</span></label>
             <input id="e-end" type="datetime-local" value={end} min={start || undefined} onChange={(e) => setEnd(e.target.value)}
-              aria-invalid={Boolean(errors.end)} aria-describedby={errors.end ? "e-end-error" : undefined} className={`mt-2 ${inputClass}`} />
+              aria-invalid={Boolean(errors.end)} aria-describedby={errors.end ? "e-end-error" : undefined} className={`mt-2 [color-scheme:light] ${inputClass}`} />
             {errors.end && <p id="e-end-error" role="alert" className={errorClass}>{errors.end}</p>}
           </div>
         </div>
