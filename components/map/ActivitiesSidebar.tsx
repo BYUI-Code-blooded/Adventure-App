@@ -26,13 +26,20 @@ function safeWebsiteUrl(value?: string | null) {
   if (!value) return undefined;
   try {
     const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : undefined;
+    return url.protocol === "https:" || url.protocol === "http:"
+      ? url.toString()
+      : undefined;
   } catch {
     return undefined;
   }
 }
 
-export default function ActivitiesSidebar({ activities, openId, onOpen, onHover }: Props) {
+export default function ActivitiesSidebar({
+  activities,
+  openId,
+  onOpen,
+  onHover,
+}: Props) {
   const [hidden, setHidden] = useState(false);
 
   if (hidden) {
@@ -54,7 +61,13 @@ export default function ActivitiesSidebar({ activities, openId, onOpen, onHover 
     >
       <div className="flex items-center justify-between gap-2 border-b border-emerald-900/20 px-4 py-3">
         <h2 className="font-extrabold">Activities ({activities.length})</h2>
-        <button type="button" onClick={() => setHidden(true)} className="text-sm font-bold text-emerald-700 underline">Hide</button>
+        <button
+          type="button"
+          onClick={() => setHidden(true)}
+          className="text-sm font-bold text-emerald-700 underline"
+        >
+          Hide
+        </button>
       </div>
       <ul className="min-h-0 flex-1 overflow-y-auto">
         {activities.map((activity) => {
@@ -76,14 +89,25 @@ export default function ActivitiesSidebar({ activities, openId, onOpen, onHover 
                 className="block w-full px-4 py-3 text-left hover:bg-emerald-100/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-700"
               >
                 <span className="block font-bold">{activity.name}</span>
-                <span className="mt-1 block text-xs font-bold text-emerald-700">{categoryLabels[activity.category]}</span>
+                <span className="mt-1 block text-xs font-bold text-emerald-700">
+                  Category: {categoryLabels[activity.category]}
+                </span>
               </button>
               {open && (
                 <div className="px-4 pb-4 text-sm text-emerald-900/80">
                   <p>{activity.description || "More details coming soon."}</p>
-                  {activity.address && <p className="mt-2">{activity.address}</p>}
+                  {activity.address && (
+                    <p className="mt-2">{activity.address}</p>
+                  )}
                   {websiteUrl && (
-                    <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block font-bold text-emerald-700 underline">Visit website</a>
+                    <a
+                      href={websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 block font-bold text-emerald-700 underline"
+                    >
+                      Visit website
+                    </a>
                   )}
                   <Link
                     href={newEventForActivityHref(activity.id)}
