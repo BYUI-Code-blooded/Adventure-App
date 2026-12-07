@@ -77,7 +77,18 @@ function DropPin() {
 
   return (
     <>
-      <CircleMarker center={[point.lat, point.lon]} pathOptions={{ color: "#064e3b", fillColor: "#047857", fillOpacity: 0.95 }} radius={11} interactive={false} />
+      <CircleMarker
+        center={[point.lat, point.lon]}
+        pathOptions={{ color: "#064e3b", fillColor: "#047857", fillOpacity: 0.95 }}
+        radius={11}
+        bubblingMouseEvents={false}
+        eventHandlers={{
+          click(event) {
+            event.originalEvent.stopPropagation();
+            setPoint(null);
+          },
+        }}
+      />
       <Popup key={`${point.lat},${point.lon}`} position={[point.lat, point.lon]}>
         <div className="min-w-44 text-emerald-950">
           <h2 className="font-bold">Plan something here?</h2>
