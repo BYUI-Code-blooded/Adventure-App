@@ -1,22 +1,22 @@
 // Owner: HTML teammate
 import Link from "next/link";
-import { PinIcon, SearchIcon, IdeaIcon } from "@/components/icons";
+import { PinIcon, SearchIcon, UsersIcon } from "@/components/icons";
 
 const steps = [
   {
     Icon: SearchIcon,
-    title: "Browse local spots",
-    text: "Browse indoor, outdoor and food spots around Rexburg.",
+    title: "Choose something to do",
+    text: "Open Indoor, Outdoor, or Food & Treats to find places and ideas that fit your day.",
   },
   {
     Icon: PinIcon,
-    title: "Find what’s nearby",
-    text: "See spots on the map and find what’s close to you.",
+    title: "Explore the map",
+    text: "Open the map to compare nearby spots and see events other people have planned.",
   },
   {
-    Icon: IdeaIcon,
-    title: "Share a great spot",
-    text: "Know a great spot? Sign in and suggest it; our team reviews every idea.",
+    Icon: UsersIcon,
+    title: "Make plans with others",
+    text: "Sign in to join an event, or create your own with a place and time for others to see.",
   },
 ];
 
@@ -153,6 +153,10 @@ export default function HomePage() {
         <section className="bg-emerald-100/60">
           <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
             <h2 className="text-2xl font-extrabold md:text-3xl">How it works</h2>
+            <p className="mt-3 max-w-2xl text-emerald-900/80">
+              We built this guide to make it easier to find things to do around Rexburg and make
+              plans with others. Pick an idea, see where it is, and find people to go with.
+            </p>
             <ol className="mt-8 grid gap-4 md:grid-cols-3">
               {steps.map(({ Icon, title, text }, i) => (
                 <li key={title} className="rounded-2xl bg-amber-50 p-6 shadow-sm">
