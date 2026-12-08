@@ -28,8 +28,8 @@ with favorite_spots (
       null::numeric,
       null,
       null::date,
-      43.828416::double precision,
-      -111.781472::double precision,
+      43.82801696126015::double precision,
+      -111.7816161125511::double precision,
       'indoor',
       true
     ),

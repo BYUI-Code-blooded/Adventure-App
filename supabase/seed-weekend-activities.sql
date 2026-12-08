@@ -14,7 +14,7 @@ with weekend_items (name, description, address, website_url, lat, lon) as (
         || E'\n' || 'When: Fridays at 9pm (repeats weekly)' || E'\n' || 'Capacity: 24',
       '76 East 1st North, Rexburg, ID, 83440',
       'https://theminiaturemanager.github.io/miniature-website/',
-      43.8268::double precision, -111.7885::double precision
+      43.82801696126015::double precision, -111.7816161125511::double precision
     ),
     (
       'Holidae F&G: Competitive Commander',
