@@ -1,9 +1,10 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Circle, CircleMarker, MapContainer, Popup, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import type { CircleMarker as LeafletCircleMarker } from "leaflet";
 import type { EventWithCount } from "@/components/events/useEvents";
 import { formatEventTime, formatSpots, newEventAtPointHref, newEventForActivityHref } from "@/lib/events";
 import type { Activity } from "@/lib/types";
@@ -68,8 +69,13 @@ function TouchPageScroll({ expanded }: { expanded: boolean }) {
 
 function DropPin() {
   const [point, setPoint] = useState<{ lat: number; lon: number } | null>(null);
+  const ignoreNextMapClick = useRef(false);
   useMapEvents({
     click(event) {
+      if (ignoreNextMapClick.current) {
+        ignoreNextMapClick.current = false;
+        return;
+      }
       setPoint({ lat: event.latlng.lat, lon: event.latlng.lng });
     },
   });
@@ -89,9 +95,22 @@ function DropPin() {
           },
         }}
       />
-      <Popup key={`${point.lat},${point.lon}`} position={[point.lat, point.lon]}>
+      <Popup key={`${point.lat},${point.lon}`} position={[point.lat, point.lon]} closeButton={false}>
         <div className="min-w-44 text-emerald-950">
-          <h2 className="font-bold">Plan something here?</h2>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="font-bold">Plan something here?</h2>
+            <button
+              type="button"
+              aria-label="Remove dropped pin"
+              onClick={(event) => {
+                event.stopPropagation();
+                ignoreNextMapClick.current = true;
+                window.setTimeout(() => { ignoreNextMapClick.current = false; }, 0);
+                setPoint(null);
+              }}
+              className="text-lg font-bold leading-none text-emerald-700 hover:text-emerald-950"
+            >×</button>
+          </div>
           <Link className={popupLinkClass} href={newEventAtPointHref(point)}>Create an event here</Link>
         </div>
       </Popup>
@@ -108,12 +127,43 @@ type Props = {
   highlightedActivityIds?: string[]; // activities to draw larger (hovered or opened in the side list)
 };
 
+function ActivityMarker({ activity, highlighted }: { activity: Activity; highlighted: boolean }) {
+  const markerRef = useRef<LeafletCircleMarker | null>(null);
+
+  useEffect(() => {
+    if (highlighted) markerRef.current?.bringToFront();
+  }, [highlighted]);
+
+  const websiteUrl = safeWebsiteUrl(activity.website_url);
+  return (
+    <CircleMarker
+      ref={markerRef}
+      center={[activity.lat, activity.lon]}
+      bubblingMouseEvents={false}
+      pathOptions={highlighted
+        ? { color: "#064e3b", fillColor: "#047857", fillOpacity: 1 } // highlighted: same size, green fill
+        : { color: "#064e3b", fillColor: "#fcd34d", fillOpacity: 0.95 }}
+      radius={9}
+    >
+      <Popup>
+        <div className="min-w-44 text-emerald-950">
+          <h2 className="font-bold">{activity.name}</h2>
+          <p className="mt-1 text-sm">{activity.description || "More details coming soon."}</p>
+          {activity.address && <p className="mt-2 text-sm">{activity.address}</p>}
+          {websiteUrl && <a className="mt-3 block font-bold text-emerald-700 underline" href={websiteUrl} target="_blank" rel="noopener noreferrer">Visit website</a>}
+          <Link className={popupLinkClass} href={newEventForActivityHref(activity.id)}>Create an event</Link>
+        </div>
+      </Popup>
+    </CircleMarker>
+  );
+}
+
 export default function LeafletMap({ activities, events, center = rexburgCenter, minMiles = 0, maxMiles = null, highlightedActivityIds = [] }: Props) {
   const [expanded, setExpanded] = useState(false);
   return (
     <div className={expanded ? "expanded-map fixed inset-0 z-[1200] bg-emerald-900" : "relative overflow-hidden rounded-2xl border-2 border-emerald-900 bg-emerald-900"}>
       <button type="button" onClick={() => setExpanded(!expanded)} className="absolute bottom-3 left-3 z-[1000] rounded-full bg-amber-50 px-4 py-3 font-bold text-emerald-950 shadow-sm">{expanded ? "Close full screen" : "Full screen"}</button>
-      <MapContainer center={rexburgCenter} zoom={13} scrollWheelZoom={false} className="page-scroll-map h-[65svh] min-h-112 w-full">
+      <MapContainer center={rexburgCenter} zoom={13} scrollWheelZoom={true} className="page-scroll-map h-[65svh] min-h-112 w-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -121,27 +171,12 @@ export default function LeafletMap({ activities, events, center = rexburgCenter,
         <TouchPageScroll expanded={expanded} />
         <DistanceCircle center={center} minMiles={minMiles} maxMiles={maxMiles} />
         {activities.map((activity) => {
-          const websiteUrl = safeWebsiteUrl(activity.website_url);
           return (
-            <CircleMarker
+            <ActivityMarker
               key={activity.id}
-              center={[activity.lat, activity.lon]}
-              bubblingMouseEvents={false}
-              pathOptions={highlightedActivityIds.includes(activity.id)
-                ? { color: "#064e3b", fillColor: "#047857", fillOpacity: 1 } // highlighted: same size, green fill
-                : { color: "#064e3b", fillColor: "#fcd34d", fillOpacity: 0.95 }}
-              radius={9}
-            >
-              <Popup>
-                <div className="min-w-44 text-emerald-950">
-                  <h2 className="font-bold">{activity.name}</h2>
-                  <p className="mt-1 text-sm">{activity.description || "More details coming soon."}</p>
-                  {activity.address && <p className="mt-2 text-sm">{activity.address}</p>}
-                  {websiteUrl && <a className="mt-3 block font-bold text-emerald-700 underline" href={websiteUrl} target="_blank" rel="noopener noreferrer">Visit website</a>}
-                  <Link className={popupLinkClass} href={newEventForActivityHref(activity.id)}>Create an event</Link>
-                </div>
-              </Popup>
-            </CircleMarker>
+              activity={activity}
+              highlighted={highlightedActivityIds.includes(activity.id)}
+            />
           );
         })}
         {events.map((event) => event.lat !== null && event.lon !== null && (
