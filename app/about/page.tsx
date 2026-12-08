@@ -15,28 +15,34 @@ export default function AboutPage() {
               Meet the team behind your next adventure.
             </h1>
             <p className="mt-4 max-w-xl text-lg text-emerald-100">
-              We&apos;re students building a friendly guide to places, events and people to explore
-              with around Rexburg.
+              We&apos;re students building a friendly guide to places, events
+              and people to explore with around Rexburg.
             </p>
           </div>
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
           <div className="max-w-2xl">
-            <h2 className="text-2xl font-extrabold md:text-3xl">A little about us</h2>
+            <h2 className="text-2xl font-extrabold md:text-3xl">
+              A little about us
+            </h2>
             <p className="mt-4 text-emerald-900/80">
-              Rexburg Adventures is a student-built local guide for finding things to do, from
-              outdoor trips and cozy hangouts to good food and weekend events. We made it to help
-              you discover a new favorite place and make plans with other people.
+              Rexburg Adventures is a student-built local guide for finding
+              things to do, from outdoor trips and cozy hangouts to good food
+              and weekend events. We made it to help you discover a new favorite
+              place and make plans with other people.
             </p>
           </div>
         </section>
 
         <section className="bg-emerald-100/60">
           <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-            <h2 className="text-2xl font-extrabold md:text-3xl">The people who made it</h2>
+            <h2 className="text-2xl font-extrabold md:text-3xl">
+              The people who made it
+            </h2>
             <p className="mt-3 max-w-xl text-emerald-900/80">
-              Meet the four students who built this guide, and see where we like to go around town.
+              Meet the four students who built this guide, and see where we like
+              to go around town.
             </p>
             <ul className="mt-8 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {team.map((member) => (
@@ -47,19 +53,29 @@ export default function AboutPage() {
               <p className="text-sm font-semibold uppercase tracking-widest text-emerald-700">
                 Team quick facts
               </p>
-              <h3 className="mt-2 text-xl font-extrabold md:text-2xl">A few things we share</h3>
+              <h3 className="mt-2 text-xl font-extrabold md:text-2xl">
+                A few things we share
+              </h3>
               <ul className="mt-6 grid gap-4 sm:grid-cols-3">
                 <li className="rounded-2xl bg-amber-50 p-5 shadow-sm">
-                  <p className="text-sm font-bold text-emerald-700">Our home base</p>
+                  <p className="text-sm font-bold text-emerald-700">
+                    Our home base
+                  </p>
                   <p className="mt-2 text-lg font-extrabold">Rexburg, Idaho</p>
                 </li>
                 <li className="rounded-2xl bg-amber-50 p-5 shadow-sm">
                   <p className="text-sm font-bold text-emerald-700">Made by</p>
-                  <p className="mt-2 text-lg font-extrabold">BYU-Idaho students (CSE 170)</p>
+                  <p className="mt-2 text-lg font-extrabold">
+                    BYU-Idaho students (CSE 170)
+                  </p>
                 </li>
                 <li className="rounded-2xl bg-amber-50 p-5 shadow-sm">
-                  <p className="text-sm font-bold text-emerald-700">Places in the guide</p>
-                  <p className="mt-2 text-lg font-extrabold">Indoor, Outdoor and Food</p>
+                  <p className="text-sm font-bold text-emerald-700">
+                    Places in the guide
+                  </p>
+                  <p className="mt-2 text-lg font-extrabold">
+                    Indoor, Outdoor and Food
+                  </p>
                 </li>
               </ul>
             </div>
@@ -67,20 +83,25 @@ export default function AboutPage() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-          <h2 className="text-2xl font-extrabold md:text-3xl">Frequently asked questions</h2>
+          <h2 className="text-2xl font-extrabold md:text-3xl">
+            Frequently asked questions
+          </h2>
           <div className="mt-8 grid gap-4">
             <details className="rounded-2xl bg-amber-50 p-6 shadow-sm">
               <summary className="cursor-pointer font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700">
                 Is it free to use?
               </summary>
-              <p className="mt-3 text-emerald-900/80">Yes, it&apos;s completely free.</p>
+              <p className="mt-3 text-emerald-900/80">
+                Yes, it&apos;s completely free.
+              </p>
             </details>
             <details className="rounded-2xl bg-amber-50 p-6 shadow-sm">
               <summary className="cursor-pointer font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700">
                 Do I need an account?
               </summary>
               <p className="mt-3 text-emerald-900/80">
-                Not to browse or use the map. Sign in to suggest a place.
+                Not to browse or use the map. Sign in to suggest a place to be
+                added to our listing and to create events.
               </p>
             </details>
             <details className="rounded-2xl bg-amber-50 p-6 shadow-sm">
@@ -88,20 +109,25 @@ export default function AboutPage() {
                 How do I suggest a place?
               </summary>
               <p className="mt-3 text-emerald-900/80">
-                Sign in, then use Suggest. Our team reviews every idea before it shows up.
+                Sign in, then click Suggest on the navigation bar or on our home
+                page. Our team reviews every idea before it shows up.
               </p>
             </details>
             <details className="rounded-2xl bg-amber-50 p-6 shadow-sm">
               <summary className="cursor-pointer font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700">
                 Who checks the suggestions?
               </summary>
-              <p className="mt-3 text-emerald-900/80">Our team&apos;s staff reviewers.</p>
+              <p className="mt-3 text-emerald-900/80">
+                Our team&apos;s staff reviewers.
+              </p>
             </details>
             <details className="rounded-2xl bg-amber-50 p-6 shadow-sm">
               <summary className="cursor-pointer font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700">
                 Is this an official BYU-Idaho site?
               </summary>
-              <p className="mt-3 text-emerald-900/80">No, it&apos;s a student class project.</p>
+              <p className="mt-3 text-emerald-900/80">
+                No, it&apos;s a student class project.
+              </p>
             </details>
           </div>
         </section>
@@ -112,10 +138,12 @@ export default function AboutPage() {
               <p className="text-sm font-semibold uppercase tracking-widest text-emerald-700">
                 Get in touch
               </p>
-              <h2 className="mt-3 text-2xl font-extrabold md:text-3xl">Help us make the guide better.</h2>
+              <h2 className="mt-3 text-2xl font-extrabold md:text-3xl">
+                Help us make the guide better.
+              </h2>
               <p className="mt-2 max-w-xl text-emerald-950/80">
-                Have a question or a place we should add? Send the team an idea and help more
-                people find something fun to do.
+                Have a question or a place we should add? Send the team an idea
+                and help more people find something fun to do.
               </p>
             </div>
             <Link
